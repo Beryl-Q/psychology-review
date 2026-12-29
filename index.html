@@ -179,10 +179,6 @@
     font-size: 0.93rem;
   }
   .draft-area { width: 100%; min-height: 92px; margin-top: 10px; resize: vertical; }
-  .q-footer {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
-  }
   .chapter-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -274,4 +270,515 @@ const MCQ_DATA = [
   {id:"m3",ch:1,q:"根据 PERMA 理论，以下哪一项不属于实现幸福和充实人生的五个核心要素？",opts:["A. 积极情绪","B. 社会地位","C. 全心投入","D. 意义与目的"],ans:1},
   {id:"m4",ch:1,q:"心理发展特点不包括以下哪些内容？",opts:["A. 认知发展特点","B. 情感发展特点","C. 人格发展特点","D. 行为发展特点"],ans:3},
   {id:"m5",ch:1,q:"个性心理特征不包括以下哪些内容？",opts:["A. 品质","B. 能力","C. 气质","D. 性格"],ans:0},
-  {id:"m6",ch:2,q:"个人心理健康评价维度不包括以下哪些内容？",opts:["
+  {id:"m6",ch:2,q:"个人心理健康评价维度不包括以下哪些内容？",opts:["A. 情绪体验","B. 自我认知","C. 人际交往","D. 他人评价"],ans:3},
+  {id:"m7",ch:2,q:"大学生心理健康发展的特点不包括以下哪项内容？",opts:["A. 抽象思维发展迅速，但思维易带主观片面性","B. 情感体验丰富但总体比较稳定，不易冲动","C. 智力发展水平达到高峰，加入社会的需求迫切","D. 意志水平明显提高，但发展不平衡、不稳定"],ans:1},
+  {id:"m8",ch:2,q:"心理健康发展具有阶段性，不包括以下哪个阶段？",opts:["A. 适应准备阶段","B. 稳定发展阶段","C. 趋于成熟阶段","D. 平稳完成阶段"],ans:3},
+  {id:"m9",ch:2,q:"心理不健康是指一种持续的不良状态，偶尔出现一些不健康的心理行为，不能认为是心理不健康，更不等于患心理疾病。以上描述指的是心理健康的（ ）。",opts:["A. 相对性","B. 连续性","C. 可逆性","D. 动态性"],ans:0},
+  {id:"m10",ch:2,q:"哈维格斯特认为青年期的具体发展任务不包括以下哪个？",opts:["A. 青年期的同龄团体","B. 独立性的发展","C. 人生观的发展","D. 能力的发展"],ans:3},
+  {id:"m11",ch:3,q:"以下哪项不属于一般心理问题的判断标准？",opts:["A. 情绪反应持续时间不超过2个月","B. 社会功能严重受损","C. 由现实生活、工作压力等因素引发内心冲突","D. 行为受理智控制，基本维持正常生活"],ans:1},
+  {id:"m12",ch:3,q:"大学生常见的心理困扰不包括以下哪一项？",opts:["A. 学习适应问题","B. 人格障碍","C. 恋爱与性心理困扰","D. 环境适应问题"],ans:1},
+  {id:"m13",ch:3,q:"识别异常心理的维度不包括：",opts:["A. 幻觉妄想","B. 主观体验","C. 学习成绩","D. 社会功能受损"],ans:2},
+  {id:"m14",ch:3,q:"在大学生心理健康教育中，如何正确看待心理问题？",opts:["A. 心理问题等同于心理疾病","B. 心理问题不可忽视，应及时干预","C. 心理问题完全不影响学业","D. 心理问题只能通过药物治疗"],ans:1},
+  {id:"m15",ch:3,q:"以下哪一项是大学生心理异常的早期识别信号？",opts:["A. 学习成绩小幅下降","B. 情绪持续低落，兴趣丧失","C. 偶尔失眠","D. 不愿社交"],ans:1},
+  {id:"m16",ch:4,q:"心理咨询的核心原则是",opts:["A. 直接提供解决方案","B. 帮助来访者实现“助人自助”","C. 对来访者行为进行道德评判","D. 仅关注短期问题缓解"],ans:1},
+  {id:"m17",ch:4,q:"以下哪类人群不属于心理咨询的主要服务对象？",opts:["A. 面临学业压力的正常学生","B. 临床治愈的抑郁症患者","C. 需药物治疗的精神分裂症急性期患者","D. 人际关系困扰的职场新人"],ans:2},
+  {id:"m18",ch:4,q:"根据心理咨询的保密原则，下列哪种情况不属于保密例外？",opts:["A. 来访者存在明确的自我伤害或伤害他人的风险","B. 来访者涉及严重的违法犯罪行为","C. 来访者不愿透露个人姓名等基本信息","D. 咨询师发现存在虐待儿童的情况"],ans:2},
+  {id:"m19",ch:4,q:"心理咨询的最终目标是",opts:["A. 消除所有负面情绪","B. 促进来访者心理成长","C. 满足社会期待","D. 快速解决问题"],ans:1},
+  {id:"m20",ch:4,q:"大学生心理咨询不包括以下哪个方面？",opts:["A. 人际关系问题","B. 职业规划指导","C. 心理疾病的诊断与治疗","D. 学习动机提升"],ans:2},
+  {id:"m21",ch:5,q:"以下哪一项不是原生家庭对个体的直接影响因素？",opts:["A. 父母的教养方式","B. 兄弟姐妹之间的互动","C. 个人的学历水平","D. 家庭的情感氛围"],ans:2},
+  {id:"m22",ch:5,q:"下列关于原生家庭的说法，哪一项是正确的？",opts:["A. 原生家庭的影响在成年后完全消失","B. 原生家庭对个体的心理健康影响是不可改变的","C. 原生家庭的负面影响可以通过自我调适部分克服","D. 原生家庭的结构越简单，个体心理健康越好"],ans:2},
+  {id:"m23",ch:5,q:"以下哪种方式有助于个体与原生家庭建立健康的互动关系？",opts:["A. 避免与原生家庭沟通","B. 设定清晰的界限","C. 无条件顺从原生家庭的意愿","D. 频繁批评原生家庭以求改变"],ans:1},
+  {id:"m24",ch:5,q:"下面哪种情况最可能表明个体正在与原生家庭建立健康的关系？",opts:["A. 完全按照父母的意愿生活","B. 拒绝与原生家庭有任何联系","C. 能够坦诚交流并接纳彼此的差异","D. 忽视家庭成员的情感需求"],ans:2},
+  {id:"m25",ch:5,q:"在心理学术语中，“代际传递”一词指的是什么？",opts:["A. 家庭成员之间的财产继承","B. 父母将价值观、情感模式等传递给子女","C. 学校教育的效果延续到下一代","D. 社会文化对个体行为的长期影响"],ans:1},
+  {id:"m26",ch:6,q:"在大学生自我意识发展中，以下哪一项不属于自我意识的核心组成部分？",opts:["A. 生理自我","B. 心理自我","C. 社会自我","D. 环境自我"],ans:3},
+  {id:"m27",ch:6,q:"在大学生自我意识完善过程中，以下哪种做法最有助于建立健康的自我认知？",opts:["A. 只关注自己的缺点，忽略优点","B. 通过社交媒体频繁比较自己与他人","C. 接受他人合理评价并积极修正","D. 避免与他人交流，独立思考问题"],ans:2},
+  {id:"m28",ch:6,q:"下列哪种表现最可能是由于自我意识偏差中的完美主义倾向所导致的？",opts:["A. 面对压力时情绪稳定，能够理性应对","B. 对自己要求极高，常因小失误感到极度焦虑","C. 乐于接受他人建议并及时改进","D. 善于平衡生活与学习，具有良好的时间管理能力"],ans:1},
+  {id:"m29",ch:6,q:"以下哪一种方式最有助于改善过度依赖他人评价的自我意识偏差？",opts:["A. 增加社交活动频率","B. 培养独立思考能力，增强自我认同感","C. 减少与他人的交流","D. 提高学业成绩以获得他人肯定"],ans:1},
+  {id:"m30",ch:6,q:"下列哪一项不属于自我意识的核心组成部分？",opts:["A. 自我认知","B. 自我体验","C. 自我调节","D. 自我控制"],ans:3},
+  {id:"m31",ch:7,q:"按希波克拉底体液说，心理活动灵活、反应敏捷、情绪易变、适应性强且注意力易转移的气质类型是",opts:["A. 多血质","B. 黏液质","C. 胆汁质","D. 抑郁质"],ans:0},
+  {id:"m32",ch:7,q:"MBTI人格理论中，“从与别人的互动和行动之中取得动力”对应的维度是",opts:["A. 内向(I)","B. 外向(E)","C. 感觉(S)","D. 直觉(N)"],ans:1},
+  {id:"m33",ch:7,q:"依据埃里克森的心理社会发展理论，某大学生在恋爱中回避亲密关系、害怕情感投入，导致人际关系淡漠，其最可能是在哪个阶段的心理危机未顺利解决？",opts:["A. 3-5岁主动对内疚","B. 12-20岁角色同一性对角色混乱","C. 20-24岁亲密对孤独","D. 24-65岁繁殖对停滞"],ans:2},
+  {id:"m34",ch:7,q:"下列不属于人格特点的是",opts:["A. 整体性","B. 暂时性","C. 独特性","D. 社会性"],ans:1},
+  {id:"m35",ch:7,q:"某学生认为“我必须在所有考试中拿第一名，否则就是失败”，这种不合理信念若长期存在，最可能引发哪种人格发展困扰？",opts:["A. 回避型倾向","B. 强迫型倾向","C. 自恋型倾向","D. 依赖型倾向"],ans:1},
+  {id:"m36",ch:8,q:"负责处理恐惧、愤怒等强烈情绪，被称为情绪“警报器”的大脑区域是",opts:["A. 前额叶皮层","B. 杏仁核","C. 海马体","D. 下丘脑"],ans:1},
+  {id:"m37",ch:8,q:"根据埃利斯的合理情绪疗法，影响我们情绪的主要是",opts:["A. 事件本身","B. 对事件的看法","C. 他人的评价","D. 生理状态"],ans:1},
+  {id:"m38",ch:8,q:"“过分概括化”属于以下哪种不合理信念特征？",opts:["A. 绝对化要求","B. 糟糕至极","C. 以偏概全","D. 自我贬低"],ans:2},
+  {id:"m39",ch:8,q:"小赵因考试失利而自责，认为“我永远都学不好”。如果运用合理情绪疗法，他最应该调整的是",opts:["A. 接受自己能力有限的事实","B. 放弃这门课程","C. 挑战“以一次失败定义全部”的不合理信念","D. 寻找比自己成绩更差的同学进行比较"],ans:2},
+  {id:"m40",ch:8,q:"下列哪种方法属于“积极自我暗示”调节情绪？",opts:["A. 记录情绪日记倾诉烦恼","B. 欣赏美丽景色","C. 通过跑步释放压力","D. 告诉自己“我能行、我很棒”"],ans:3},
+  {id:"m41",ch:9,q:"“耶克斯-多德森定律”描述了压力与绩效的关系，该定律认为：",opts:["A. 压力越大，绩效越高","B. 压力与绩效呈倒U型关系","C. 压力与绩效呈正比","D. 压力与绩效无关"],ans:1},
+  {id:"m42",ch:9,q:"以下哪种方法属于积极的压力调节策略？",opts:["A. 过度饮食","B. 刻意回避问题","C. 正念呼吸练习","D. 自我责备"],ans:2},
+  {id:"m43",ch:9,q:"大学生小张在失恋后，将全部精力投入到科研项目中并取得了优异成绩。这种挫折应对方式属于：",opts:["A. 补偿","B. 升华","C. 幽默","D. 反向形成"],ans:1},
+  {id:"m44",ch:9,q:"以下哪项是“自我同情”(Self-compassion)在应对压力时的典型表现？",opts:["A. “别人都行，我必须更严厉地督促自己。”","B. “这次没做好，说明我是个失败者。”","C. “我此刻确实很难过，但这不代表我不好，很多人都会遇到困难。”","D. “我必须立刻摆脱这种不好的感觉。”"],ans:2},
+  {id:"m45",ch:9,q:"以下哪项是“成长型思维”的表现？",opts:["A. “我天生不擅长数学”","B. “失败说明我不够聪明”","C. “挑战可以帮助我进步”","D. “别人的成功让我感到威胁”"],ans:2},
+  {id:"m46",ch:10,q:"当朋友向你倾诉烦恼时，以下哪种回应体现了“共情”？",opts:["A. “这没什么大不了的，别想了。”","B. “我早就告诉过你会这样。”","C. “听起来这件事真的让你感到很委屈和无助。”","D. “那你打算怎么办？”"],ans:2},
+  {id:"m47",ch:10,q:"建立良好第一印象的关键主要取决于：",opts:["A. 外貌和衣着","B. 自我暴露的深度","C. 最初的交往中表现的友善、真诚和尊重","D. 社会地位和经济条件"],ans:2},
+  {id:"m48",ch:10,q:"人际吸引的“邻近性”原则是指：",opts:["A. 人们倾向于喜欢与自己性格相反的人","B. 物理或功能上的接近能增加彼此喜欢的可能性","C. 人们更喜欢那些经常批评自己的人","D. 吸引力完全由外貌决定"],ans:1},
+  {id:"m49",ch:10,q:"下列哪项是“积极倾听”的关键特征？",opts:["A. 边听边思考自己接下来要说什么","B. 保持目光接触，适时点头，并用简单语言反馈对方感受","C. 迅速给出建议或解决方案","D. 打断对方以确认自己理解正确"],ans:1},
+  {id:"m50",ch:10,q:"根据社会渗透理论，健康自我暴露的一个重要原则是：",opts:["A. 越快越深越好，以迅速建立信任","B. 主要单向倾听，避免谈论自己","C. 遵循相互性与渐进性原则","D. 只在对方要求时进行暴露"],ans:2},
+  {id:"m51",ch:11,q:"根据爱情三角理论，以下哪一项不是构成爱情的基本要素？",opts:["A. 亲密","B. 激情","C. 承诺","D. 沟通"],ans:3},
+  {id:"m52",ch:11,q:"根据爱的语言理论，以下哪项不是表达爱的方式？",opts:["A. 肯定的言辞","B. 精心的时刻","C. 过度的物质给予","D. 服务的行为"],ans:2},
+  {id:"m53",ch:11,q:"大学生在恋爱中可能面临哪些情感困扰？",opts:["A. 失恋后的情绪低落","B. 恋爱中的沟通不畅","C. 对感情的过度依赖","D. 以上都是"],ans:3},
+  {id:"m54",ch:11,q:"赫洛克认为青春期性心理发展一般分为4个时期，不属于的是？",opts:["A. 异性交往期","B. 异性吸引期","C. 异性向往期","D. 择偶尝试期"],ans:0},
+  {id:"m55",ch:11,q:"不属于大学生性心理发展阶段特点的是？",opts:["A. 性心理的动荡性","B. 性生理的主观性","C. 两性之间的差异性","D. 性意识的强烈性"],ans:1},
+  {id:"m56",ch:12,q:"大学生的学习动机可分为内在动机和外在动机。以下哪一项属于内在动机？",opts:["A. 为了获得奖学金而努力学习","B. 为了取得好成绩而学习","C. 因为对学科内容感兴趣而学习","D. 为了满足父母期望而学习"],ans:2},
+  {id:"m57",ch:12,q:"学习动机不足的典型表现是？",opts:["A. 主动预习课程内容","B. 积极参加学术讲座","C. 对专业知识缺乏兴趣，逃避学习任务","D. 制定详细的学习计划"],ans:2},
+  {id:"m58",ch:12,q:"学习对人格的影响有？",opts:["A. 气质性格","B. 自我过程","C. 认知风格","D. 以上都是"],ans:3},
+  {id:"m59",ch:12,q:"根据耶克斯-多德森定律，困难的任务，什么程度的动机最佳？",opts:["A. 低动机","B. 高动机","C. 中等程度的动机","D. 以上都不是"],ans:0},
+  {id:"m60",ch:12,q:"考试焦虑产生的原因有？",opts:["A. 准备不足","B. 恐惧失败","C. 过往失利","D. 以上都是"],ans:3},
+  {id:"m61",ch:13,q:"大学生网络心理问题可能导致哪些后果？",opts:["A. 学习成绩显著提升","B. 社交能力完全丧失","C. 人际关系紧张","D. 彻底放弃现实目标"],ans:2},
+  {id:"m62",ch:13,q:"预防大学生网络心理问题的关键措施是？",opts:["A. 完全禁止使用互联网","B. 提高媒介素养与自我管理能力","C. 依赖学校监控","D. 仅关注学术成绩"],ans:1},
+  {id:"m63",ch:13,q:"大学生明明知道要上课、写作业，却忍不住一直刷手机、玩电脑，甚至影响了学习和休息，这种情况最可能是？",opts:["A. 网络使用依赖","B. 网络社交依赖","C. 网络信息焦虑","D. 网络孤独感"],ans:0},
+  {id:"m64",ch:13,q:"不合理使用网络的核心特征是？",opts:["A. 每天上网超2小时","B. 对网络使用失去控制且影响生活","C. 只玩网络游戏","D. 不喜欢现实社交"],ans:1},
+  {id:"m65",ch:13,q:"正确识别网络心理问题的标准包括？",opts:["A. 是否完全停止网络使用","B. 上网时长是否超过法定工作时间","C. 是否频繁更换设备型号","D. 行为是否影响学业、社交或身心健康"],ans:3},
+  {id:"m66",ch:14,q:"生涯彩虹图将生命历程划分的5阶段不包括？",opts:["A. 成长阶段","B. 探索阶段","C. 价值阶段","D. 衰退阶段"],ans:2},
+  {id:"m67",ch:14,q:"依据霍兰德职业兴趣理论，喜欢处理信息、观点、理论，喜欢探索和理解、研究需要分析思考的抽象问题、喜欢独立工作，这属于哪一种类型？",opts:["A. 研究型","B. 现实型","C. 艺术型","D. 常规型"],ans:0},
+  {id:"m68",ch:14,q:"目标设定的SMART原则不包括？",opts:["A. 目标必须是具体明确的","B. 目标不必有明确的截止日期","C. 目标必须是可量化的","D. 目标有意义、有价值"],ans:1},
+  {id:"m69",ch:14,q:"根据职业生涯规划标准流程，完整规划的第一步是",opts:["A. 搜集企业招聘信息","B. 自我认知（性格、兴趣、能力测评）","C. 确定就业目标行业","D. 制作个人求职简历"],ans:1},
+  {id:"m70",ch:14,q:"大学生毕业三年内从事与本专业无关工作，最核心的规划短板通常是？",opts:["A. 缺乏实习经历","B. 前期职业定位模糊，未做好专业匹配规划","C. 简历书写能力不足","D. 面试沟通技巧薄弱"],ans:1},
+  {id:"m71",ch:15,q:"大学生面对学业压力、情感挫折等困境时，以下哪种应对方式最符合生命教育的理念",opts:["A. 逃避现实，沉迷虚拟世界","B. 主动寻求心理咨询，积极调整心态","C. 将负面情绪转嫁他人","D. 忽视问题，等待其自然解决"],ans:1},
+  {id:"m72",ch:15,q:"“生命只有一次，不可重复”体现了生命的哪种特性",opts:["A. 社会性","B. 不可逆性","C. 多样性","D. 发展性"],ans:1},
+  {id:"m73",ch:15,q:"生命教育的核心目标是",opts:["A. 提高学生的学习成绩","B. 帮助学生认识生命、尊重生命、珍爱生命、提升生命价值","C. 培养学生的竞争意识","D. 规范学生的行为习惯"],ans:1},
+  {id:"m74",ch:15,q:"下列不属于生命价值体现的是",opts:["A. 帮助他人，奉献社会","B. 追求个人利益的最大化","C. 不断提升自我，实现个人成长","D. 珍惜与家人、朋友的情感联结"],ans:1},
+  {id:"m75",ch:15,q:"下列哪项活动最能体现生命教育中的“提升生命价值”",opts:["A. 参加志愿服务，助力乡村振兴","B. 宅在宿舍，沉迷游戏","C. 过度追求物质享受","D. 忽视身体健康，熬夜学习"],ans:0},
+  {id:"m76",ch:16,q:"下列关于大学生心理危机的表述，正确的是",opts:["A. 心理危机是无法预测和干预的","B. 心理危机仅指学生出现自杀倾向的极端状态","C. 心理危机是个体在遇到重大压力时，无法用原有方式应对而产生的心理失衡状态","D. 心理危机一旦出现，必然会导致严重的心理障碍"],ans:2},
+  {id:"m77",ch:16,q:"大学生心理危机干预的首要原则是",opts:["A. 教育性原则","B. 安全性原则","C. 保密性原则","D. 发展性原则"],ans:1},
+  {id:"m78",ch:16,q:"当发现同学近期情绪极度低落、频繁提及“活着没意义”，最正确的做法是",opts:["A. 认为是同学情绪低落的正常表达，无需过多关注","B. 立即向辅导员或学校心理危机干预中心报告","C. 私下向其他同学传播该同学的状态","D. 试图通过讲道理的方式让其振作"],ans:1},
+  {id:"m79",ch:16,q:"关于心理危机干预中的保密性原则，下列说法正确的是",opts:["A. 无论何种情况，都必须严格保密学生的所有信息","B. 当学生存在自伤、伤人风险时，可突破保密性原则，及时告知相关人员","C. 可以将学生的危机信息随意告知同班同学","D. 向家长汇报时，无需征得学生同意"],ans:1},
+  {id:"m80",ch:16,q:"下列哪种表现不属于大学生心理危机的预警信号",opts:["A. 突然疏远亲友、孤立自己","B. 学习效率下降，频繁逃课","C. 积极参与班级活动，情绪高涨","D. 突然整理个人物品，向他人告别"],ans:2}
+];
+
+const SHORT_DATA = [
+  {id:"s1",ch:1,q:"心理活动的实质是？",a:"脑是心理的器官，心理是脑的机能；心理是对客观现实主观的、能动的反映；社会生活实践是人的心理发生发展的根源。"},
+  {id:"s2",ch:1,q:"请简单阐述一下心理现象的结构？",a:"心理现象包括心理过程和个性心理，其中心理过程包括认知、情感、意志过程；个性心理包括个性心理倾向性和个性心理特征。"},
+  {id:"s3",ch:2,q:"1989年，世界卫生组织将“健康”明确规定为哪些内容？",a:"躯体健康、心理健康、社会适应良好、道德健康。"},
+  {id:"s4",ch:2,q:"大学生心理发展的特点有哪些？",a:"心理健康发展具有阶段性；自我意识增强但发展不成熟；抽象思维发展迅速但思维易带主观片面性；情感丰富但情绪波动较大；意志水平明显提高但发展不平衡、不稳定；智力发展水平达到高峰，加入社会的需求迫切。"},
+  {id:"s5",ch:3,q:"简述心理问题与心理疾病的根本区别，并说明大学生应如何正确应对心理问题。",a:"(1)区别：\n冲突性质：心理问题为“常形冲突”（与现实/道德相关），心理疾病为“变形冲突”；\n社会功能：心理问题基本完整，心理疾病严重受损；\n持续时间：心理问题通常≤6个月，心理疾病持续更久。\n(2)应对策略：\n自我调整：可以通过写日记的方式梳理近期压力事件，也可以通过放松疗法等进行自我调整。\n寻求帮助：通过“今日校园APP”预约心理咨询，寻求心理咨询师的专业帮助。"},
+  {id:"s6",ch:3,q:"简述大学生心理异常的识别标准，并说明作为同学应如何提供初步帮助。",a:"(1)识别特征：幻觉妄想（脱离现实的感知或坚信错误信念）；主观痛苦（持续2个月以上的情绪低落、焦虑或恐惧）；社会功能受损（无法正常学习、社交或生活）；自知力缺失（否认自身问题、拒绝求助）；持续时间超过半年未缓解。\n(2)初步帮助：①倾听与陪伴：不评判地倾听；②资源转介：通过“今日校园APP”预约“心言导听”或拨打校心理中心电话；③危机上报：发现自伤倾向立即联系辅导员启动危机干预。"},
+  {id:"s7",ch:4,q:"作为朋辈心理骨干，发现同学持续情绪低落可建议哪些求助渠道？",a:"(1)心理咨询：线下现场、电话、今日校园APP、智慧学生社区小程序预约。屯溪路校区：0551-62901251（原专家楼东1楼）；翡翠湖校区：0551-63831525（综合南楼3楼316或318）。\n(2)心情邮箱：今日校园APP、智慧学生社区小程序、信息门户学工系统线上咨询。\n(3)心言导听：通过今日校园APP、智慧学生社区小程序、学工系统或求助辅导员预约。\n(4)就医绿色通道：通过辅导员老师预约登记。"},
+  {id:"s8",ch:4,q:"列举心理咨询的五大原则，并说明“保密例外”情形。",a:"(1)保密性原则：严格保密，未经来访者同意不向第三方透露。\n(2)自愿性原则：来访者主动寻求帮助，不得强制或诱导。\n(3)尊重与接纳原则：无条件尊重人格、价值观及选择，避免评判。\n(4)价值中立原则：保持客观立场，不强加个人价值观。\n(5)助人自助原则：支持和引导来访者自主解决问题、促进成长与独立。\n(6)保密例外：自伤/伤人风险；违法犯罪行为；虐待儿童。"},
+  {id:"s9",ch:5,q:"请结合依恋理论，阐述原生家庭如何影响个体的性格发展。",a:"依恋理论认为，个体生命早期与主要照顾者（如父母）建立的情感纽带对其性格发展具有深远影响。安全型依恋有助于形成自信、积极的人格特质，而不安全型依恋可能导致焦虑、逃避或矛盾型的人格特征。原生家庭提供的关爱、稳定性与安全感是形成依恋模式的关键因素。"},
+  {id:"s10",ch:5,q:"如何实现与原生家庭共成长？请从心理调适和行动策略两个方面加以阐述。",a:"(1)心理调适：①认识并接纳原生家庭的局限性，理解父母行为背后的原因；②学会原谅和放下过去的伤害；③建立自我认同，不因家庭背景否定自身价值。\n(2)行动策略：①明确个人边界，维护自身需求同时尊重家人；②通过有效沟通表达情感和需求，减少误解冲突；③寻求专业心理咨询或家庭治疗支持。"},
+  {id:"s11",ch:6,q:"试比较自我意识偏差与自我意识完善的区别，并说明两者在大学生心理健康中的影响差异。",a:"自我意识偏差是指个体对自己认知的不准确或不合理，可能引发焦虑、抑郁等负面情绪。自我意识完善是对自己客观、全面的认知，有助于情绪稳定和良好人际关系的发展。前者往往阻碍心理健康，后者有助于心理成长。"},
+  {id:"s12",ch:6,q:"论述大学生在自我意识发展过程中可能产生的偏差，并提出相应的心理调适策略。",a:"常见偏差包括自我否定、自我中心、自负、过度依赖他人评价等。\n调适策略包括：开展正念训练、提高自我接纳能力、通过心理咨询建立健康的自我认知、鼓励参与社会实践活动以增强自我效能感。"},
+  {id:"s13",ch:7,q:"大学生在人格发展过程中可能出现哪些常见的人格发展困扰？请列举至少3种并简要说明。",a:"常见包括：(1)回避型倾向（社交抑制、敏感，怕被嘲笑）；(2)强迫型倾向（完美主义与僵化控制）；(3)边缘型倾向（情绪不稳定、易关系冲突）；(4)依赖型倾向（过度顺从、缺乏独立决策）；(5)自恋型倾向（自我夸大、缺乏共情）；(6)焦虑型倾向；(7)冲动型倾向；(8)抑郁型倾向；(9)偏执型倾向。"},
+  {id:"s14",ch:7,q:"分析人格特质的“稳定性”与“可塑性”之间的辩证关系，并举例说明其在大学生群体中的体现。",a:"二者辩证统一、共同推动人格发展。\n稳定性是基础（如受遗传影响的气质，如黏液质大学生始终沉稳谨慎），划定了可塑性的边界。\n可塑性是动力（如非核心特质可通过环境与后天调整优化，如内向学生通过社团实践提升社交适应性），让稳定的人格更适应环境。\n大学生需接纳稳定特质，同时发挥可塑性实现健康发展。"},
+  {id:"s15",ch:8,q:"列举三种常见情绪困扰，并分别说明其积极意义与一种缓解方法。",a:"(1)焦虑：积极意义是促使集中注意力、提前规划、增强危机应对；缓解方法为深呼吸练习、写日记、适度运动。\n(2)抑郁：积极意义是促进反思、珍惜现有关系与资源；缓解方法为向信任的人倾诉、艺术创作、正念冥想。\n(3)愤怒：积极意义是提示界限被侵犯、激发维权行动力；缓解方法为冷静表达感受、高强度运动、暂停与深呼吸。"},
+  {id:"s16",ch:8,q:"列出至少3种有效调节情绪的方法，并简要说明其核心逻辑。",a:"(1)合理情绪疗法：识别并修正绝对化要求、糟糕至极等不合理信念，用客观信念替代。\n(2)宣泄疗法：通过倾诉、哭泣、运动、记日记释放积压情绪。\n(3)转移注意力：参与听音乐、美食、社交等积极活动，脱离负面情境。\n(4)情绪升华法：将消极情绪转化为学习、工作的动力。"},
+  {id:"s17",ch:9,q:"请简述压力带来的影响有哪些？",a:"积极影响：(1)提升记忆力；(2)提高免疫系统；(3)提高工作效率及能力；(4)带给生活更多乐趣。\n消极影响：(1)影响认知功能；(2)引发消极情绪；(3)带来躯体不适。"},
+  {id:"s18",ch:9,q:"请简述大学生常见的挫折有哪些？",a:"(1)学业挫折（目标不明、兴趣不足或动机过强）；(2)家庭挫折（经济状况改变、重大变故）；(3)恋爱挫折（失恋、单恋等）；(4)人际挫折（关系不佳影响学习生活）；(5)就业挫折（对择业挫折的看法与解释直接引发情绪反应）。"},
+  {id:"s19",ch:10,q:"请简述影响人际吸引的因素有哪些？",a:"(1)外貌因素（首因效应）；(2)才能；(3)人格品质；(4)相互吸引性：熟悉性、接近性、相似性和互补性。"},
+  {id:"s20",ch:10,q:"请简述人际交往的原则有哪些？",a:"(1)各美其美：平等原则；(2)美人之美：真诚原则；(3)美美与共：互惠原则。"},
+  {id:"s21",ch:11,q:"请结合爱情三角理论，分析大学生在恋爱关系中可能出现的心理困扰，并提出相应的调适建议。",a:"爱情由亲密、激情和承诺三要素组成。困扰常源于三要素不平衡（如激情减弱而承诺未建立引发焦虑，亲密受忽视产生孤独与怀疑）。\n调适建议：增强沟通提升亲密感；理性看待激情自然消退；探讨共同目标与价值观以建立长期承诺；保持独立性，避免过度依赖。"},
+  {id:"s22",ch:11,q:"请结合大学生性心理相关知识，阐述大学生应如何有效应对性心理困惑？",a:"一、主动获取科学且全面的性教育知识；二、学习并塑造适宜的性别角色；三、积极开展性心理的自我调节；四、建立健康的异性交往模式；五、学会向专业人士寻求帮助。"},
+  {id:"s23",ch:12,q:"请结合所学内容，简述考试焦虑的主要产生原因及应对方法。",a:"(1)原因：准备不足；恐惧失败；过往失利；环境压力。\n(2)应对方法：觉察情绪（识别紧张担心）；认知重评（理性分析焦虑来源、区分可控与不可控）；积极行动（明确做什么、何时做、怎么做，补全知识漏洞）。"},
+  {id:"s24",ch:12,q:"请结合生活实际简述大学生学习动机缺乏的主要表现，并说明对应的调适方法。",a:"(1)表现：无明确学习目标；无学习计划；无学习成就感；厌倦学习。\n(2)调适方法：明确学习目的和意义；适当设置学习目标；激发求知欲；增强学习的成就感。"},
+  {id:"s25",ch:13,q:"请简述网络技术的发展给我们带来的积极影响和消极影响？",a:"(1)积极影响：弥补传统教学不足；扩大交往范围、填补空虚；促进自我意识发展；帮助认识社会角色。\n(2)消极影响：沉迷网络影响学业和成长；阻碍现实正常人际交往；部分学生沉迷不可自拔；暴力网络游戏助长攻击性行为。"},
+  {id:"s26",ch:13,q:"健康网络心理的标准是什么？",a:"(1)对网络有正确的认识；(2)虚拟与现实环境中的人格统一；(3)面对网络能保持情绪的稳定；(4)有良好的道德约束力；(5)有较好的自我控制能力。"},
+  {id:"s27",ch:14,q:"学习动机缺乏可以如何调适？",a:"(1)明确学习目的和意义；(2)适当设置学习目标；(3)激发求知欲；(4)增强学习的成就感。"},
+  {id:"s28",ch:14,q:"简述结构化拖延法？",a:"(1)指拖延者利用拖着不干正事的心态，完成很多有意思且有意义的事情，从拖延者变身高效能人士。\n(2)步骤：把必须完成的任务按重要性和紧急性排序列清单，为避免做最上方的任务而去完成后边的任务；当新任务到来时，拖着新任务去完成原来的重要任务。"},
+  {id:"s29",ch:15,q:"简述大学生生命教育的主要内容。",a:"(1)生命认知教育（起源、本质、独特性、不可逆性、脆弱性等）；(2)生命尊重教育；(3)生命珍爱教育；(4)生命价值教育；(5)死亡教育；(6)情感与责任教育。"},
+  {id:"s30",ch:15,q:"作为大学生，你认为应该如何提升自身的生命价值？",a:"(1)努力学习专业知识、提升综合素质；(2)参与社会实践和志愿服务、奉献社会；(3)培养良好道德品质、建立和谐人际关系；(4)关注身心健康、积极乐观珍爱生命；(5)树立明确人生目标、追求自我成长；(6)尊重他人生命、传递温暖与正能量。"},
+  {id:"s31",ch:16,q:"作为朋辈心理骨干，你认为应如何识别身边同学的心理危机预警信号？",a:"(1)关注情绪变化（长期低落、焦虑、易怒或极端波动）；(2)观察行为异常（疏远孤立、频繁逃课、整理物品告别、自伤伤人倾向）；(3)倾听语言表达（“活着没意义”、过度自责）；(4)了解重大负性生活事件；(5)借助多方信息（与室友、班干沟通）；(6)学习预警知识，发现异常及时上报。"},
+  {id:"s32",ch:16,q:"简述大学生心理危机的主要类型及常见表现。",a:"(1)发展性危机（升学失败、就业受挫、亲密关系破裂）：情绪低落、焦虑、自我否定、迷茫。\n(2)境遇性危机（亲人离世、突发疾病、意外伤害）：震惊、麻木、悲伤过度、回避现实。\n(3)存在性危机（生命意义困惑、价值观冲突）：情绪低落、孤独感强烈、丧失兴趣。\n(4)适应性危机（新生适应不良、转专业困难）：焦虑、抑郁、人际紧张、效率下降。"}
+];
+
+const CASE_DATA = [
+  {id:"c1",ch:1,q:"小宇（大二计算机专业）连续两次核心课考试不理想出现挂科预警，自我怀疑并逃避学习、退出社团、沉迷宿舍刷手机、疏远室友，觉得自己“一无是处”，后主动预约心理咨询。\n\n问题：结合积极心理学相关理论，分析小宇当前心理状态的核心问题是什么？",a:"(1)自我决定理论视角：自主需求、胜任需求和归属需求均未得到满足。学业受挫致胜任感缺失，逃避学习与社交导致归属感弱化，陷入“自我否定-逃避-更否定”恶性循环。\n(2)优势视角：过度关注学业失败的消极面，忽视自身“高考优异”“主动求助”等潜在优势与资源。\n(3)PERMA模型视角：在积极情绪、投入、人际关系、意义、成就五个维度均存在不足，影响整体主观幸福感。"},
+  {id:"c2",ch:2,q:"小李来自中西部县城，父母“高压管教”只看重成绩且强迫其选择不感兴趣的工科专业。进入大学后缺乏学习兴趣、挂科两门、因与一线城市室友差异产生自卑而被孤立，沉迷短视频对比焦虑，出现失眠、食欲下降、回避社交甚至想退学。\n\n问题：结合案例，从多个维度具体分析影响李某心理健康的核心因素。",a:"主要受三个环境维度影响：\n1. 家庭环境：父母高压教养模式与情感忽视、对专业选择的强制干预。\n2. 学校环境：专业学习不适应（缺乏兴趣、挂科）、宿舍人际关系受挫与自卑孤立。\n3. 社会环境：网络短视频舆情引发的焦虑传导、社会评价导向单一化。"},
+  {id:"c3",ch:3,q:"林悦（南方大一新生）入读北方大学后因气候饮食不适、作息不同难以适应宿舍，近两个月情绪持续低落、效率下降，怀疑室友用方言议论自己，伴有心悸胸闷，后通过“今日校园APP”预约咨询。\n\n问题：(1)属于何种心理困扰类型？(2)是否存在需警惕的异常心理迹象？(3)作为心理委员可提供哪些初步支持或建议？",a:"(1)类型：环境适应问题、人际适应问题、明显的情绪问题（伴躯体化症状及学习效率下降）。\n(2)异常迹象：①主观体验异常（持续低落、哭诉）；②部分社会功能受损（学习效率下降）；③持续近两个月需防发展；④“怀疑室友议论自己”可能存在关系妄想倾向。\n(3)支持建议：①提供情感支持，鼓励并协助其利用专业心理资源；②促进适应性沟通，搭建宿舍交流桥梁。"},
+  {id:"c4",ch:4,q:"小刘（大三男生）因考研与就业选择持续焦虑失眠，认为“只有心理不正常的人才需要做咨询”并担心内容泄露遭议论。\n\n问题：(1)小刘对心理咨询存在哪些误解？结合基本原则和功能予以纠正。(2)作为室友如何鼓励他主动求助？",a:"(1)误解与纠正：误以为只服务“不正常的人”且怕泄密。\n①服务对象：主要面向精神正常但遇到现实/发展性困扰的人群；\n②保密性原则：未经同意不向第三方透露，小刘的普通焦虑不属于保密例外；\n③功能：具有教育发展、支持疏导、启发引导和预防干预功能，促进成长而非单纯治病。\n(2)室友建议：①去污名化、消除病耻感（强调如“心理体检”）；②提供具体支持，介绍预约渠道并陪同前往或协助预约。"},
+  {id:"c5",ch:5,q:"B同学渴望融入宿舍刻意讨好室友（包揽全部卫生、不敢拒绝借物），但当室友亲近示好时又下意识回避。童年父母常争吵并忽视其情感需求，只有“听话懂事”才获关注。近期频繁失眠、低落、想退学。\n\n问题：结合“关系依恋”分析B同学的依恋类型、核心困惑及印证表现，并提出建议。",a:"依恋类型：典型的焦虑-回避型依恋（高焦虑+高回避）。\n印证表现：讨好付出、不敢拒绝印证对被孤立的恐惧；室友亲近时回避、敷衍印证对亲密关系的警惕，形成“既想靠近又怕受伤”的两难。\n建议：(1)提升自我认知，学习依恋理论理解根源；(2)练习情绪管理缓解焦虑；(3)培养健康沟通技能，设定人际边界；(4)寻求专业心理支持；(5)拓展社会支持系统，降低对宿舍关系的过度依赖。"},
+  {id:"c6",ch:6,q:"C同学（大一省前列男生）入学初期极度自负、打断同学、贬低文体社交；但在班委竞选、篮球赛、小组合作中接连受挫后，状态急转直下，开始逃课、敷衍作业、回避集体。\n\n问题：分析C同学表现出哪种自我意识偏差？阐明特征、成因、表现及调适建议。",a:"偏差类型：脆弱型高自尊。\n特征与成因：将全部自我价值绑定于单一优势领域（学业），成长中“唯成绩论”导致自我认知未分化；一旦受挫，自尊体系易全面崩溃。\n具体表现：贬低社交文体、打断他人维护优越感；受挫后从“自负”急转为“全面逃避”。\n调适建议：(1)重构多元自我认知（自我优势盘点、失败归因重构）；(2)提升社交能力积累正向体验；(3)调整学业心态重塑健康自尊；(4)寻求心理咨询、家人及辅导员支持。"},
+  {id:"c7",ch:7,q:"李某进入大学后从不主动发言（怕被否定），加入组织后不参加聚餐，遇困难不敢求助硬扛，近期低落、效率下降。\n\n问题：(1)属于哪种人格发展困扰？核心表现是什么？(2)作为室友如何具体帮助他？",a:"(1)回避型倾向的人格发展困扰。核心表现为社交抑制与敏感，害怕被关注、否定或嘲笑，主动回避社交，缺乏人际支持，遇困难易自我封闭。\n(2)室友帮助方式：①日常轻松交流与理解共情，不施压；②鼓励表达并及时给予正向反馈；③先邀其参与小型、低压力集体活动，分配力所能及的小任务；④分享社交技巧资源共同学习。"},
+  {id:"c8",ch:8,q:"小李（大二）班委竞选失败后持续低落、食欲下降、失眠，出现“我太没用了”“我什么都做不好”“以后什么活动都不参加了”的想法并回避社交、上课走神。\n\n问题：运用合理情绪疗法（ABC理论）分析小李的困扰，并给出建议。",a:"(1)ABC理论分析：A（诱发事件）为竞选班委失败；B（不合理信念）包括“我太没用了”（过分概括化）、“我什么都做不好”（以偏概全）、“以后什么活动都不参加了”（糟糕至极）；C（情绪行为后果）为低落、自卑、失眠、食欲下降、回避社交。\n(2)建议：①认知重构，挑战不合理信念并建立替代性理性信念；②安全表达情绪（写日记、倾诉、艺术表达）并从小目标恢复行动力；③链接校园心理资源与支持网络。"},
+  {id:"c9",ch:9,q:"小明（大一）同时面临学业适应、多个学生组织时间冲突及家庭期望压力，近期失眠、注意力集中困难、易怒，期中两门主课不理想后产生自我怀疑、连续两天不写作业且不想参加活动。\n\n问题：分析小明面临的心理困惑类型，并给出调整建议。",a:"困惑类型：(1)适应期多重压力超载；(2)焦虑情绪与行为回避；(3)应对方式失效（“压力-回避-压力增大”恶性循环）。\n调整建议：(1)认知层面：正常化挫折，降低完美要求，采用成长型思维；(2)行为层面：精简退出1-2个组织优先学业，做好时间管理与规律作息运动；(3)资源利用层面：寻求心理咨询与学业指导，与室友和家庭坦诚沟通。"},
+  {id:"c10",ch:10,q:"在数字化时代，有人说大学生线下真实人际交往能力正在退化。\n\n问题：(1)健康的现实人际关系对大学生心理健康有何主要价值？(2)如何利用线上社交积极因素，同时培育高质量线下人际关系？",a:"(1)价值：提供面对面的深度情感支持（缓冲压力）；促进社会性发展（学习冲突解决、共情、合作与自我认同）；增强现实存在感与意义感。\n(2)策略：利用线上维持弱连接、找兴趣社群及方便组织活动；有意识将线上关系引导至线下，预留专属“放下手机”时间，注重深度对话与共同体验，提升主动邀请、倾听与表达技能。"},
+  {id:"c11",ch:11,q:"小陈（大二）自卑敏感，因社团工作被开朗的小林吸引，小林曾邀其搭档并夸“思路清晰”。小陈跃跃欲试又忧心忡忡。\n\n问题：请从“爱的能力提升”角度给小陈一些建议。",a:"(1)识别爱：冷静分析小林言行是否超出普通朋友范畴，避免过度解读；\n(2)表达爱：先用轻松、间接方式表达好感，降低心理压力并留有余地；\n(3)接受爱：正视自身优点与价值，相信自己值得被爱；\n(4)拒绝爱：若不合适或对方无意，勇敢委婉拒绝以减少伤害；\n(5)面对失恋：若无结果，接受现实，倾诉、转移注意力并视作个人成长机会。"},
+  {id:"c12",ch:12,q:"某社团“读书沙龙”原本靠兴趣吸引核心成员；推出“阅读积分兑文创”后人数增多，但一学期后取消积分兑换，原本热爱文学的核心成员反而逐渐退出并称“没奖品不如去兼职”。\n\n问题：(1)体现了哪种心理学效应？简述核心内涵。(2)分析其在案例中的表现。(3)取消积分后如何重新激发内在动机？",a:"(1)德西效应：当个体原本因内在动机参与活动时，过度的外部奖励会削弱内在动机；奖励消失后参与意愿会显著下降。\n(2)表现：积分与文创使参与动机从“热爱文学”转为“获取奖品”，取消奖励后外部动机消失而内在动机已被削弱。\n(3)激发建议：回归阅读分享本质、赋予核心成员自主策划权、营造高质量交流氛围与同伴归属感等（言之有理即可）。"},
+  {id:"c13",ch:13,q:"小李内向难融入班级，每天花5-6小时网络社交熬夜聊天，不愿参加线下活动、与室友交流少、成绩下滑，且因网友负面评论低落、自我否定。\n\n问题：分析小李面临的心理困惑类型，并给出建议。",a:"(1)困惑类型：①网络社交依赖；②网络引发的情绪问题（低落、自我否定）；③现实社交退缩。\n(2)建议：①设定网络使用边界，固定时段上网、关非必要推送、不熬夜；②主动尝试轻度现实社交（与室友吃饭上课、参与小型活动）；③情绪低落时暂停上网，听音乐散步转移注意力；④记录每天的小成就提升自我价值感。"},
+  {id:"c14",ch:14,q:"小周（大二）面对难度提升的专业核心课感到难以理解，在图书馆频刷手机发呆、失眠、担心挂科影响保研就业、拖延甚至想“破罐子破摔”，觉得自己“比别人笨，不适合这个专业”。\n\n问题：分析小周面临的心理困惑类型，并给出建议。",a:"(1)困惑类型：①学习焦虑；②自我效能感低下；③学习拖延；④专业认同感动摇。\n(2)建议：缓解焦虑情绪（接纳情绪、调整作息与压力管理）；寻求学业指导与优化学习策略（拆解难点、请教老师同学）；强化专业认同并重新明确阶段性学习目标。"},
+  {id:"c15",ch:15,q:"张某（大二）因多门期末挂科担心无法毕业、让父母失望，自卑绝望、封闭自己，并在日记中写下“活着没意义”。\n\n问题：根据生命教育相关知识，分析张某的问题所在，并提出具体干预和引导措施。",a:"(1)问题所在：①生命价值认知偏差（将学业成绩与生命意义简单绑定）；②抗挫折能力薄弱；③缺乏有效情绪宣泄与求助意识；④对未来过度焦虑、自责自卑。\n(2)干预措施：①及时介入建立信任；②纠正认知偏差（生命价值不只取决于成绩）；③联系老师提供学业帮扶；④加强情绪疏导与抗挫折训练；⑤汇报辅导员联动家庭支持；⑥营造班级关心陪伴氛围。"},
+  {id:"c16",ch:16,q:"王某（大四）考研复试失利后情绪崩溃、失眠多梦、多次哭泣，对家人说“我太没用了，对不起你们的付出”，并收拾行李说要“离开这个地方”。\n\n问题：分析王某的危机等级，说明干预的关键步骤，并提出具体干预措施。",a:"(1)危机等级：中高风险（发展性危机，隐含自伤或脱离安全环境风险，需立即干预）。\n(2)关键步骤：①快速评估；②紧急介入（安全陪伴、防单独行动）；③专业干预（心理危机干预中心）；④联动支持（家校沟通）；⑤后续跟进。\n(3)具体措施：①24小时陪伴、移除危险品防单独外出（安全保障）；②专业教师倾听疏导情绪；③认知调整（考研失利≠人生失败）；④构建家庭、朋友及学院就业指导支持系统；⑤危机缓解后定期随访。"}
+];
+
+const CHAPTER_NAMES = {
+  1:"第一章 心理健康导论与积极心理学",
+  2:"第二章 大学生心理发展特点",
+  3:"第三章 心理问题与异常识别",
+  4:"第四章 心理咨询与求助",
+  5:"第五章 原生家庭与依恋关系",
+  6:"第六章 自我意识发展与完善",
+  7:"第七章 人格发展与完善",
+  8:"第八章 情绪管理与合理情绪疗法",
+  9:"第九章 压力应对与挫折调适",
+  10:"第十章 人际交往与吸引",
+  11:"第十一章 恋爱与性心理",
+  12:"第十二章 学习心理与考试焦虑",
+  13:"第十三章 网络心理健康",
+  14:"第十四章 职业生涯规划",
+  15:"第十五章 生命教育",
+  16:"第十六章 心理危机干预"
+};
+
+const STORE_KEY = "psy_quiz_progress_v1";
+
+function defaultState() {
+  return {
+    theme: "light",
+    mcqAnswers: {},
+    mcqWrong: {},
+    shortDone: {},
+    shortDraft: {},
+    caseDone: {},
+    caseDraft: {},
+    favs: {}
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+  } catch { return defaultState(); }
+}
+
+let state = loadState();
+let currentTab = "home";
+let filterCh = "all";
+let examState = null;
+let examTimer = null;
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "浅色" : "深色";
+}
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState(); applyTheme();
+}
+function openSyncModal() { document.getElementById("syncModal").classList.add("open"); }
+function closeSyncModal() { document.getElementById("syncModal").classList.remove("open"); }
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "心理健康刷题进度_" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+}
+function importProgress(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      state = { ...defaultState(), ...data };
+      saveState(); applyTheme(); render();
+      alert("进度导入成功！");
+      closeSyncModal();
+    } catch { alert("文件格式不正确，请选择导出的 .json 备份文件。"); }
+  };
+  reader.readAsText(file);
+}
+function resetProgress() {
+  if (!confirm("确定要清空所有做题记录、错题、收藏和笔记吗？")) return;
+  const theme = state.theme;
+  state = defaultState(); state.theme = theme;
+  saveState(); render(); closeSyncModal();
+}
+function toggleFav(id) {
+  if (state.favs[id]) delete state.favs[id]; else state.favs[id] = true;
+  saveState(); render();
+}
+function switchTab(tab, ch = "all") {
+  currentTab = tab;
+  filterCh = ch;
+  document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render() {
+  const app = document.getElementById("app");
+  if (currentTab === "home") return renderHome(app);
+  if (currentTab === "mcq") return renderMcqList(app);
+  if (currentTab === "short") return renderOpenList(app, SHORT_DATA, "short", "简答题");
+  if (currentTab === "case") return renderOpenList(app, CASE_DATA, "case", "案例分析题");
+  if (currentTab === "exam") return renderExam(app);
+  if (currentTab === "wrong") return renderWrong(app);
+  if (currentTab === "fav") return renderFav(app);
+  if (currentTab === "search") return renderSearch(app);
+}
+
+function renderHome(app) {
+  const mDone = Object.keys(state.mcqAnswers).length;
+  const sDone = Object.keys(state.shortDone).length;
+  const cDone = Object.keys(state.caseDone).length;
+  const totalDone = mDone + sDone + cDone;
+  const pct = Math.round((totalDone / 128) * 100);
+  const wCount = Object.keys(state.mcqWrong).length;
+  const fCount = Object.keys(state.favs).length;
+
+  let mCorrect = 0;
+  for (const [id, idx] of Object.entries(state.mcqAnswers)) {
+    const item = MCQ_DATA.find(x => x.id === id);
+    if (item && item.ans === idx) mCorrect++;
+  }
+  const acc = mDone ? Math.round((mCorrect / mDone) * 100) : 0;
+
+  app.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num">${totalDone}/128</div><div class="stat-label">总进度 (${pct}%)</div></div>
+      <div class="stat-box"><div class="stat-num">${acc}%</div><div class="stat-label">选择题正确率</div></div>
+      <div class="stat-box"><div class="stat-num">${wCount}</div><div class="stat-label">错题本待复习</div></div>
+      <div class="stat-box"><div class="stat-num">${fCount}</div><div class="stat-label">已收藏题目</div></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>总体复习进度</strong>
+        <span style="font-size:0.85rem;color:var(--muted);">选择 ${mDone}/80 · 简答 ${sDone}/32 · 案例 ${cDone}/16</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-primary" onclick="switchTab('mcq')">刷选择题</button>
+        <button class="btn" onclick="switchTab('short')">背简答题</button>
+        <button class="btn" onclick="switchTab('case')">练案例分析</button>
+        <button class="btn" onclick="switchTab('exam')">开始模拟考试</button>
+      </div>
+    </div>
+    <div class="card">
+      <strong style="display:block;margin-bottom:12px;">按章节进入复习（共 16 章）</strong>
+      <div class="chapter-grid">
+        ${Object.entries(CHAPTER_NAMES).map(([ch, name]) => {
+          const mc = MCQ_DATA.filter(x => x.ch == ch).length;
+          const sc = SHORT_DATA.filter(x => x.ch == ch).length;
+          const cc = CASE_DATA.filter(x => x.ch == ch).length;
+          return `<div class="chapter-item" onclick="switchTab('mcq','${ch}')">
+            <div class="chapter-title">${name}</div>
+            <div class="chapter-sub">选择 ${mc} · 简答 ${sc} · 案例 ${cc}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function chapterFilterHtml(prefix) {
+  return `<div class="filter-bar">
+    <select onchange="filterCh=this.value;render()">
+      <option value="all" ${filterCh==="all"?"selected":""}>全部章节 (1-16章)</option>
+      ${Object.entries(CHAPTER_NAMES).map(([ch,name]) => `<option value="${ch}" ${filterCh==ch?"selected":""}>${name}</option>`).join("")}
+    </select>
+    ${prefix==="mcq" ? `<button class="btn btn-sm" onclick="clearMcqChapter()">重置当前筛选作答</button>` : ""}
+  </div>`;
+}
+function clearMcqChapter() {
+  if (!confirm("重置当前筛选范围内的选择题作答记录？")) return;
+  MCQ_DATA.filter(q => filterCh==="all" || q.ch==filterCh).forEach(q => { delete state.mcqAnswers[q.id]; });
+  saveState(); render();
+}
+
+function renderMcqCard(q, num) {
+  const picked = state.mcqAnswers[q.id];
+  const answered = picked !== undefined;
+  const fav = !!state.favs[q.id];
+  const isWrong = !!state.mcqWrong[q.id];
+  return `<div class="card">
+    <div class="q-meta">
+      <div><span class="badge">第${q.ch}章 · 选择题 #${num}</span> ${isWrong?`<span class="badge" style="background:var(--danger-soft);color:var(--danger)">错题</span>`:""}</div>
+      <button class="btn btn-sm" onclick="toggleFav('${q.id}')">${fav?"★ 已收藏":"☆ 收藏"}</button>
+    </div>
+    <div class="q-title">${esc(q.q)}</div>
+    <div class="options">
+      ${q.opts.map((opt, idx) => {
+        let cls = "opt";
+        if (answered) {
+          cls += " disabled";
+          if (idx === q.ans) cls += " correct";
+          else if (idx === picked) cls += " wrong";
+        }
+        return `<button class="${cls}" ${answered?"disabled":""} onclick="answerMcq('${q.id}',${idx})">
+          <span class="opt-key">${"ABCD"[idx]}</span><span>${esc(opt.replace(/^[A-D]\.\s*/,""))}</span>
+        </button>`;
+      }).join("")}
+    </div>
+    ${answered ? `<div class="answer-box">
+      ${picked===q.ans ? "✅ 回答正确！" : `❌ 回答错误，正确答案是 <strong>${"ABCD"[q.ans]}</strong>`}
+    </div>` : ""}
+  </div>`;
+}
+
+function answerMcq(id, idx) {
+  const q = MCQ_DATA.find(x => x.id === id);
+  state.mcqAnswers[id] = idx;
+  if (idx !== q.ans) state.mcqWrong[id] = true;
+  else delete state.mcqWrong[id];
+  saveState(); render();
+}
+
+function renderMcqList(app) {
+  const list = MCQ_DATA.filter(q => filterCh==="all" || q.ch==filterCh);
+  app.innerHTML = chapterFilterHtml("mcq") + list.map((q,i) => renderMcqCard(q, i+1)).join("");
+}
+
+function renderOpenCard(q, type, label, num) {
+  const doneMap = type === "short" ? state.shortDone : state.caseDone;
+  const draftMap = type === "short" ? state.shortDraft : state.caseDraft;
+  const isDone = !!doneMap[q.id];
+  const fav = !!state.favs[q.id];
+  const ansId = "ans_" + q.id;
+  return `<div class="card">
+    <div class="q-meta">
+      <span class="badge ${type==="short"?"badge-sa":"badge-case"}">第${q.ch}章 · ${label} #${num}</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm ${isDone?"btn-primary":""}" onclick="toggleOpenDone('${type}','${q.id}')">${isDone?"✓ 已掌握":"标记已掌握"}</button>
+        <button class="btn btn-sm" onclick="toggleFav('${q.id}')">${fav?"★ 已收藏":"☆ 收藏"}</button>
+      </div>
+    </div>
+    <div class="q-title">${esc(q.q)}</div>
+    <textarea class="draft-area" placeholder="在此写下你的作答要点或背诵草稿（自动保存在本地）..." oninput="saveDraft('${type}','${q.id}',this.value)">${esc(draftMap[q.id]||"")}</textarea>
+    <div style="margin-top:10px;">
+      <button class="btn btn-sm" onclick="const el=document.getElementById('${ansId}');el.style.display=el.style.display==='none'?'block':'none'">显示/隐藏参考答案</button>
+    </div>
+    <div id="${ansId}" class="answer-box" style="display:none">${esc(q.a)}</div>
+  </div>`;
+}
+function toggleOpenDone(type, id) {
+  const map = type === "short" ? state.shortDone : state.caseDone;
+  if (map[id]) delete map[id]; else map[id] = true;
+  saveState(); render();
+}
+function saveDraft(type, id, val) {
+  const map = type === "short" ? state.shortDraft : state.caseDraft;
+  map[id] = val;
+  saveState();
+}
+function renderOpenList(app, data, type, label) {
+  const list = data.filter(q => filterCh==="all" || q.ch==filterCh);
+  app.innerHTML = chapterFilterHtml(type) + list.map((q,i) => renderOpenCard(q, type, label, i+1)).join("");
+}
+
+function startExam() {
+  const shuffled = [...MCQ_DATA].sort(() => Math.random() - 0.5).slice(0, 40);
+  examState = { questions: shuffled, answers: {}, submitted: false, leftSec: 30 * 60 };
+  if (examTimer) clearInterval(examTimer);
+  examTimer = setInterval(() => {
+    if (!examState || examState.submitted) return clearInterval(examTimer);
+    examState.leftSec--;
+    const el = document.getElementById("examTimer");
+    if (el) el.textContent = fmtTime(examState.leftSec);
+    if (examState.leftSec <= 0) submitExam();
+  }, 1000);
+  render();
+}
+function fmtTime(sec) {
+  const m = String(Math.floor(sec/60)).padStart(2,"0");
+  const s = String(sec%60).padStart(2,"0");
+  return `${m}:${s}`;
+}
+function answerExam(id, idx) {
+  if (!examState || examState.submitted) return;
+  examState.answers[id] = idx;
+  render();
+}
+function submitExam() {
+  if (!examState || examState.submitted) return;
+  examState.submitted = true;
+  clearInterval(examTimer);
+  examState.questions.forEach(q => {
+    const a = examState.answers[q.id];
+    if (a !== undefined && a !== q.ans) state.mcqWrong[q.id] = true;
+  });
+  saveState(); render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderExam(app) {
+  if (!examState) {
+    app.innerHTML = `<div class="card" style="text-align:center;padding:36px 20px;">
+      <h2 style="margin-bottom:10px;">模拟考试（随机 40 道选择题）</h2>
+      <p style="color:var(--muted);margin-bottom:18px;">限时 30 分钟，交卷后自动判分并将错题加入错题本。</p>
+      <button class="btn btn-primary" onclick="startExam()">立即开始模拟考试</button>
+    </div>`;
+    return;
+  }
+  const score = examState.questions.reduce((acc, q) => acc + (examState.answers[q.id] === q.ans ? 2.5 : 0), 0);
+  app.innerHTML = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div>${examState.submitted ? `<strong>交卷得分：${score} / 100 分</strong>` : `已答 ${Object.keys(examState.answers).length} / 40 题`}</div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      ${examState.submitted ? `<button class="btn btn-primary btn-sm" onclick="startExam()">再来一套</button>` : `<span class="exam-timer" id="examTimer">${fmtTime(examState.leftSec)}</span><button class="btn btn-primary btn-sm" onclick="submitExam()">交卷</button>`}
+    </div>
+  </div>` + examState.questions.map((q, i) => {
+    const picked = examState.answers[q.id];
+    return `<div class="card">
+      <div class="q-meta"><span class="badge">第 ${i+1} 题 · 第${q.ch}章</span></div>
+      <div class="q-title">${esc(q.q)}</div>
+      <div class="options">
+        ${q.opts.map((opt, idx) => {
+          let cls = "opt";
+          if (examState.submitted) {
+            cls += " disabled";
+            if (idx === q.ans) cls += " correct";
+            else if (idx === picked) cls += " wrong";
+          } else if (idx === picked) {
+            cls += " correct";
+          }
+          return `<button class="${cls}" ${examState.submitted?"disabled":""} onclick="answerExam('${q.id}',${idx})">
+            <span class="opt-key">${"ABCD"[idx]}</span><span>${esc(opt.replace(/^[A-D]\.\s*/,""))}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderWrong(app) {
+  const list = MCQ_DATA.filter(q => state.mcqWrong[q.id]);
+  if (!list.length) {
+    app.innerHTML = `<div class="card empty">🎉 太棒了，错题本目前是空的！</div>`;
+    return;
+  }
+  app.innerHTML = `<div class="filter-bar"><button class="btn btn-sm" onclick="if(confirm('清空错题本？')){state.mcqWrong={};saveState();render()}">清空错题本</button></div>` +
+    list.map((q, i) => renderMcqCard(q, i+1)).join("");
+}
+
+function renderFav(app) {
+  const m = MCQ_DATA.filter(q => state.favs[q.id]);
+  const s = SHORT_DATA.filter(q => state.favs[q.id]);
+  const c = CASE_DATA.filter(q => state.favs[q.id]);
+  if (!m.length && !s.length && !c.length) {
+    app.innerHTML = `<div class="card empty">还没有收藏任何题目，点击题目右上角的“收藏”即可加入。</div>`;
+    return;
+  }
+  app.innerHTML = m.map((q,i)=>renderMcqCard(q,i+1)).join("") +
+    s.map((q,i)=>renderOpenCard(q,"short","简答题",i+1)).join("") +
+    c.map((q,i)=>renderOpenCard(q,"case","案例分析题",i+1)).join("");
+}
+
+function renderSearch(app) {
+  app.innerHTML = `<div class="card">
+    <input type="text" id="searchInput" style="width:100%" placeholder="输入关键词搜索题库（如：PERMA、杏仁核、依恋、德西效应...）" oninput="doSearch(this.value)" />
+  </div><div id="searchResults"></div>`;
+}
+function doSearch(kw) {
+  kw = kw.trim().toLowerCase();
+  const box = document.getElementById("searchResults");
+  if (!kw) { box.innerHTML = ""; return; }
+  const m = MCQ_DATA.filter(q => q.q.toLowerCase().includes(kw) || q.opts.some(o => o.toLowerCase().includes(kw)));
+  const s = SHORT_DATA.filter(q => q.q.toLowerCase().includes(kw) || q.a.toLowerCase().includes(kw));
+  const c = CASE_DATA.filter(q => q.q.toLowerCase().includes(kw) || q.a.toLowerCase().includes(kw));
+  if (!m.length && !s.length && !c.length) { box.innerHTML = `<div class="card empty">未找到包含“${esc(kw)}”的题目</div>`; return; }
+  box.innerHTML = m.map((q,i)=>renderMcqCard(q,i+1)).join("") +
+    s.map((q,i)=>renderOpenCard(q,"short","简答题",i+1)).join("") +
+    c.map((q,i)=>renderOpenCard(q,"case","案例分析题",i+1)).join("");
+}
+
+applyTheme();
+render();
+</script>
+</body>
+</html>
