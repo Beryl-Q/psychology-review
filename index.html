@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>心理健康期末复习刷题站</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --success: #10b981;
+    --success-soft: #ecfdf5;
+    --danger: #ef4444;
+    --danger-soft: #fef2f2;
+    --warning: #f59e0b;
+    --warning-soft: #fffbeb;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --primary-soft: rgba(99, 102, 241, 0.16);
+    --success-soft: rgba(16, 185, 129, 0.16);
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    transition: background .25s, color .25s;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .brand { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .brand-badge { background: var(--primary); color: #fff; font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; font-weight: 600; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .18s;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+  .container { max-width: 960px; margin: 0 auto; padding: 18px 16px 60px; }
+  .nav-tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-num { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  .progress-wrap { background: var(--border); height: 10px; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+  .progress-bar { background: linear-gradient(90deg, var(--primary), #818cf8); height: 100%; border-radius: 99px; transition: width .35s; }
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
+  }
+  select, input[type="text"], textarea {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color .18s;
+  }
+  select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--primary); }
+  .q-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .badge {
+    font-size: 0.76rem; font-weight: 600; padding: 3px 9px; border-radius: 99px;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .badge-sa { background: var(--warning-soft); color: var(--warning); }
+  .badge-case { background: var(--success-soft); color: var(--success); }
+  .q-title { font-size: 1.03rem; font-weight: 600; margin-bottom: 14px; white-space: pre-wrap; }
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .opt {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    cursor: pointer;
+    display: flex; align-items: flex-start; gap: 10px;
+    transition: all .15s;
+    background: var(--card);
+    text-align: left;
+    font-size: 0.94rem;
+    color: var(--text);
+    width: 100%;
+  }
+  .opt:hover:not(.disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.correct { border-color: var(--success); background: var(--success-soft); color: var(--text); font-weight: 600; }
+  .opt.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+  .opt.disabled { cursor: default; }
+  .opt-key {
+    font-weight: 700; min-width: 24px; height: 24px; border-radius: 6px;
+    background: var(--bg); color: var(--text); display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; flex-shrink: 0;
+  }
+  .opt.correct .opt-key { background: var(--success); color: #fff; }
+  .opt.wrong .opt-key { background: var(--danger); color: #fff; }
+  .answer-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    white-space: pre-wrap;
+    font-size: 0.93rem;
+  }
+  .draft-area { width: 100%; min-height: 92px; margin-top: 10px; resize: vertical; }
+  .q-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .chapter-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    background: var(--card);
+    transition: all .15s;
+  }
+  .chapter-item:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .chapter-title { font-weight: 700; font-size: 0.93rem; margin-bottom: 4px; }
+  .chapter-sub { font-size: 0.78rem; color: var(--muted); }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    width: 100%; max-width: 500px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal h3 { margin-bottom: 10px; font-size: 1.1rem; }
+  .empty { text-align: center; padding: 40px 16px; color: var(--muted); }
+  .exam-timer { font-weight: 800; color: var(--danger); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  @media (max-width: 600px) {
+    .topbar { padding: 10px 12px; }
+    .container { padding: 12px 12px 50px; }
+    .card { padding: 14px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .chapter-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" onclick="switchTab('home')">
+    <span>心理健康刷题站</span>
+    <span class="brand-badge">128题</span>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-sm" onclick="openSyncModal()">同步/备份</button>
+    <button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()">深色</button>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="nav-tabs" id="navTabs">
+    <button class="tab active" data-tab="home" onclick="switchTab('home')">首页总览</button>
+    <button class="tab" data-tab="mcq" onclick="switchTab('mcq')">选择题 (80)</button>
+    <button class="tab" data-tab="short" onclick="switchTab('short')">简答题 (32)</button>
+    <button class="tab" data-tab="case" onclick="switchTab('case')">案例分析 (16)</button>
+    <button class="tab" data-tab="exam" onclick="switchTab('exam')">模拟考试</button>
+    <button class="tab" data-tab="wrong" onclick="switchTab('wrong')">错题本</button>
+    <button class="tab" data-tab="fav" onclick="switchTab('fav')">收藏夹</button>
+    <button class="tab" data-tab="search" onclick="switchTab('search')">搜索</button>
+  </nav>
+  <div id="app"></div>
+</main>
+
+<div class="modal-backdrop" id="syncModal" onclick="if(event.target===this)closeSyncModal()">
+  <div class="modal">
+    <h3>进度同步与备份</h3>
+    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
+      所有做题记录、错题、收藏和草稿默认保存在当前浏览器本地。换设备（如电脑 ↔ iPad）时，可通过导出/导入 JSON 文件完全对齐进度，无需连同一个 Wi-Fi，也不依赖电脑常开。
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <button class="btn btn-primary" onclick="exportProgress()">导出进度 (.json)</button>
+      <label class="btn" style="cursor:pointer;">
+        导入进度 (.json)
+        <input type="file" accept=".json" style="display:none" onchange="importProgress(event)" />
+      </label>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;justify-content:space-between;align-items:center;">
+      <button class="btn btn-danger btn-sm" onclick="resetProgress()">清空全部进度</button>
+      <button class="btn btn-sm" onclick="closeSyncModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MCQ_DATA = [
+  {id:"m1",ch:1,q:"心理过程指的是一个人心理现象的动态过程，它不包括以下哪个层面？",opts:["A. 认识过程","B. 情感过程","C. 思维过程","D. 意志行为"],ans:2},
+  {id:"m2",ch:1,q:"积极心理学的三大支柱不包括以下哪个部分的内容？",opts:["A. 积极的主观情绪体验","B. 积极的人格","C. 积极的组织系统","D. 积极的人际关系"],ans:3},
+  {id:"m3",ch:1,q:"根据 PERMA 理论，以下哪一项不属于实现幸福和充实人生的五个核心要素？",opts:["A. 积极情绪","B. 社会地位","C. 全心投入","D. 意义与目的"],ans:1},
+  {id:"m4",ch:1,q:"心理发展特点不包括以下哪些内容？",opts:["A. 认知发展特点","B. 情感发展特点","C. 人格发展特点","D. 行为发展特点"],ans:3},
+  {id:"m5",ch:1,q:"个性心理特征不包括以下哪些内容？",opts:["A. 品质","B. 能力","C. 气质","D. 性格"],ans:0},
+  {id:"m6",ch:2,q:"个人心理健康评价维度不包括以下哪些内容？",opts:["
